@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO BANK PRO | Exclusividade e Status</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           VARIÁVEIS GERAIS E RESET
+           ========================================= */
+        :root {
+            --primary: #8A2BE2; /* Roxo Neon */
+            --primary-hover: #9B4DFA;
+            --primary-dark: #4B0082;
+            --bg-color: #030303; /* Preto mais profundo */
+            --surface: #0a0a0a;
+            --surface-light: #141414;
+            --text-light: #FFFFFF;
+            --text-muted: #A0A0A0;
+            --border-color: rgba(138, 43, 226, 0.2);
+            --glow: 0 0 25px rgba(138, 43, 226, 0.4);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Tipografia */
+        h1, h2, h3, h4 { color: var(--text-light); line-height: 1.2; }
+        .highlight { color: var(--primary); text-shadow: var(--glow); font-weight: 800; }
+        .text-center { text-align: center; }
+
+        /* =========================================
+           COMPONENTES GERAIS
+           ========================================= */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.5s ease;
+        }
+
+        .btn:hover::after { left: 100%; }
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(138, 43, 226, 0.5);
+            background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+        }
+
+        .btn-pulse { animation: pulseNeon 2s infinite; }
+
+        @keyframes pulseNeon {
+            0% { box-shadow: 0 0 0 0 rgba(138, 43, 226, 0.6); }
+            70% { box-shadow: 0 0 0 20px rgba(138, 43, 226, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(138, 43, 226, 0); }
+        }
+
+        /* =========================================
+           CABEÇALHO (HEADER)
+           ========================================= */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(3, 3, 3, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--glow);
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 60px;
+            background: radial-gradient(circle at 50% 30%, #1a0b2e 0%, var(--bg-color) 60%);
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .tag-premium {
+            display: inline-block;
+            background: rgba(138, 43, 226, 0.1);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid var(--primary);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 { font-size: 4.5rem; margin-bottom: 25px; font-weight: 800; letter-spacing: -1px; }
+        .hero p { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 40px; font-weight: 300; }
+
+        /* =========================================
+           FEATURES (BENEFÍCIOS)
+           ========================================= */
+        .features { padding: 100px 0; background: var(--bg-color); }
+        .section-title { text-align: center; font-size: 3rem; margin-bottom: 60px; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            padding: 50px 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover { transform: translateY(-10px); border-color: var(--border-color); background: var(--surface-light); }
+        .feature-card:hover::before { transform: scaleX(1); }
+
+        .feature-icon-svg {
+            width: 60px; height: 60px;
+            fill: var(--primary);
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 10px rgba(138,43,226,0.3));
+        }
+
+        .feature-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .feature-card p { color: var(--text-muted); font-size: 1rem; }
+
+        /* =========================================
+           SOCIAL PROOF (FEEDBACKS)
+           ========================================= */
+        .testimonials {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg-color) 0%, #080310 50%, var(--bg-color) 100%);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        .user-info { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        
+        .user-avatar {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #222);
+            display: flex; justify-content: center; align-items: center;
+            font-weight: 800; font-size: 20px; color: white;
+            border: 2px solid var(--primary-dark);
+        }
+
+        .stars { color: #FFD700; font-size: 18px; letter-spacing: 2px; margin-bottom: 15px; }
+        .testimonial-text { color: #ccc; font-style: italic; font-size: 1.05rem; }
+        .verified-badge { color: #4CAF50; font-size: 12px; display: flex; align-items: center; gap: 4px; margin-top: 5px;}
+
+        /* =========================================
+           FAQ SECTION
+           ========================================= */
+        .faq-section { padding: 80px 0; }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item {
+            background: var(--surface);
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        .faq-question:hover { color: var(--primary); }
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            color: var(--text-muted);
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+        .faq-item.active .faq-answer {
+            padding: 0 25px 25px;
+            max-height: 200px;
+        }
+        .faq-item.active .faq-question { color: var(--primary); }
+        .faq-icon { transition: transform 0.3s ease; font-size: 24px; color: var(--primary); }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+
+        /* =========================================
+           CTA FINAL E FOOTER
+           ========================================= */
+        .cta-section {
+            padding: 120px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a0b2e 0%, var(--bg-color) 70%);
+            border-top: 1px solid rgba(138,43,226,0.1);
+        }
+
+        footer {
+            background: #000;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #111;
+        }
+
+        .footer-links a { color: var(--text-muted); text-decoration: none; margin: 0 10px; font-size: 14px; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--primary); }
+        .footer-copy { color: #555; font-size: 12px; margin-top: 20px; }
+
+        /* =========================================
+           SISTEMA DE NOTIFICAÇÃO (TOAST)
+           ========================================= */
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            pointer-events: none; /* Não interfere no clique do site */
+        }
+
+        .toast {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), var(--glow);
+            width: 360px;
+            transform: translateX(-120%);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .toast-content { flex-grow: 1; }
+        .toast-title { font-size: 14px; color: #fff; line-height: 1.4; }
+        .toast-title strong { color: var(--primary); }
+        .toast-time { font-size: 12px; color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; gap: 5px; }
+        
+        .toast-progress {
+            position: absolute;
+            bottom: 0; left: 0;
+            height: 3px;
+            background: var(--primary);
+            width: 100%;
+            transform-origin: left;
+        }
+
+        /* =========================================
+           RESPONSIVIDADE (MOBILE & TABLET)
+           ========================================= */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3.5rem; }
+            .features-grid, .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .header-btn { display: none; }
+            .hero { padding-top: 140px; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.1rem; }
+            .features-grid, .testimonial-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 2.2rem; }
+            
+            .toast-container {
+                bottom: 20px; left: 20px; right: 20px;
+                align-items: center;
+            }
+            .toast { width: 100%; max-width: 400px; transform: translateY(150%); }
+            .toast.show { transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            .btn { width: 100%; padding: 18px 20px; font-size: 16px; }
+            .feature-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">N</div>
+                NEO BANK <span class="highlight">PRO</span>
+            </div>
+            <a href="https://pay.kiwify.com.br/JHKudij" class="btn header-btn" style="padding: 10px 25px; font-size: 14px;">Acesso Vip</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="tag-premium">✦ O APP DA ELITE FINANCEIRA</div>
+            <h1>O Status que você merece. <br><span class="highlight">Impressione</span> onde estiver.</h1>
+            <p>Descubra a interface financeira premium projetada para quem exige o melhor. O design exclusivo em Black & Neon feito para você se destacar na sua roda de amigos e elevar o seu nível.</p>
+            <a href="https://pay.kiwify.com.br/JHKudij" class="btn btn-pulse" style="font-size: 20px; padding: 20px 60px;">GARANTIR MEU ACESSO VIP</a>
+            <p style="margin-top: 20px; font-size: 13px; color: #666;">Acesso enviado imediatamente para o seu e-mail após a compra.</p>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Por que o <span class="highlight">NEO BANK PRO</span>?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <svg class="feature-icon-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <h3>Design Impecável</h3>
+                    <p>Interface Dark Mode com detalhes em roxo neon. Projetado com princípios de UX/UI das marcas de luxo mais valiosas do mundo.</p>
+                </div>
+                <div class="feature-card">
+                    <svg class="feature-icon-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <h3>Exclusividade Real</h3>
+                    <p>Não está disponível nas lojas de aplicativos comuns. O Neo Bank Pro é acessado apenas por membros com o link de convite VIP.</p>
+                </div>
+                <div class="feature-card">
+                    <svg class="feature-icon-svg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <h3>Segurança Kiwify</h3>
+                    <p>Seu pagamento é processado pela maior plataforma do Brasil. Garantia de 7 dias e entrega 100% automática e segura.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">O que a <span class="highlight">Elite</span> está dizendo</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="user-info">
+                        <div class="user-avatar">M</div>
+                        <div>
+                            <h4 style="color: var(--text-light);">Matheus S.</h4>
+                            <div class="verified-badge">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#4CAF50"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Compra Verificada
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Comprei ontem e já mostrei pra galera na balada. Todo mundo ficou de cara perguntando qual era o app. O visual é absurdo!"</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="user-info">
+                        <div class="user-avatar">L</div>
+                        <div>
+                            <h4 style="color: var(--text-light);">Lucas F.</h4>
+                            <div class="verified-badge">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#4CAF50"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Compra Verificada
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"O design é perfeito, muito profissional. Deixa qualquer aplicativo de banco tradicional parecendo coisa do passado. Compra garantida."</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="user-info">
+                        <div class="user-avatar">G</div>
+                        <div>
+                            <h4 style="color: var(--text-light);">Gabriel M.</h4>
+                            <div class="verified-badge">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#4CAF50"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                Compra Verificada
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Vale cada centavo pela exclusividade. O visual dark mode com roxo é maravilhoso, entrega muito status na roda de amigos."</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <a href="https://pay.kiwify.com.br/JHKudij" class="btn">QUERO SER MEMBRO AGORA</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container faq-container">
+            <h2 class="section-title">Dúvidas <span class="highlight">Frequentes</span></h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">Como recebo o acesso ao aplicativo? <span class="faq-icon">+</span></div>
+                <div class="faq-answer">Imediatamente após a aprovação do seu pagamento via PIX ou Cartão, o sistema da Kiwify enviará um e-mail com todos os dados e o link exclusivo para você acessar seu painel VIP.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Funciona em Android e iPhone (iOS)? <span class="faq-icon">+</span></div>
+                <div class="faq-answer">Sim! O NEO BANK PRO possui uma tecnologia responsiva de ponta, permitindo que você acesse de qualquer smartphone com perfeição, simulando o app nativo.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">O pagamento é seguro? <span class="faq-icon">+</span></div>
+                <div class="faq-answer">100% seguro. Utilizamos o checkout da Kiwify, uma das maiores e mais seguras plataformas de produtos digitais do Brasil. Seus dados estão completamente protegidos.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h1 style="font-size: 3.5rem; margin-bottom: 20px;">Pronto para <span class="highlight">subir de nível?</span></h1>
+            <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">As vagas para novos membros são rigorosamente limitadas para manter a exclusividade. Garanta o seu NEO BANK PRO antes que os convites encerrem.</p>
+            <a href="https://pay.kiwify.com.br/JHKudij" class="btn btn-pulse" style="font-size: 24px; padding: 20px 70px;">COMPRAR AGORA</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="logo" style="justify-content: center; margin-bottom: 20px; font-size: 20px;">
+                NEO BANK <span class="highlight" style="margin-left: 5px;">PRO</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Termos de Uso</a>
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Contato</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 NEO BANK PRO. Todos os direitos reservados.<br>Este é um produto digital focado em design e visualização.</p>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+        // Lógica do Header com fundo dinâmico
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(3, 3, 3, 0.95)';
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.5)';
+            } else {
+                header.style.background = 'rgba(3, 3, 3, 0.85)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Lógica do FAQ (Acordeão)
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                // Fecha todos
+                faqItems.forEach(i => i.classList.remove('active'));
+                // Abre o clicado se não estava ativo
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // ==========================================
+        // SISTEMA DE NOTIFICAÇÃO PROFISSIONAL (TOAST)
+        // ==========================================
+        const names = ["Rodrigo", "Marcelo", "Felipe", "Thiago", "Bruno", "Carlos", "Pedro", "João", "Rafael", "Gustavo", "André", "Lucas", "Fernando", "Diego", "Guilherme"];
+        const times = ["Há alguns segundos", "Há 1 minuto", "Há 2 minutos", "Agora mesmo"];
+        const actions = ["acabou de adquirir o", "garantiu o acesso ao"];
+        const container = document.getElementById('toast-container');
+
+        function randomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1) + min);
+        }
+
+        function createToast() {
+            // Gerar dados aleatórios
+            const name = names[randomInt(0, names.length - 1)];
+            const time = times[randomInt(0, times.length - 1)];
+            const action = actions[randomInt(0, actions.length - 1)];
+            const initial = name.charAt(0);
+
+            // Criar elementos
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            
+            toast.innerHTML = `
+                <div class="toast-avatar">${initial}</div>
+                <div class="toast-content">
+                    <div class="toast-title"><strong>${name}</strong> ${action} NEO BANK PRO.</div>
+                    <div class="toast-time">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        ${time}
+                    </div>
+                </div>
+                <div class="toast-progress"></div>
+            `;
+
+            container.appendChild(toast);
+
+            // Animar entrada
+            setTimeout(() => toast.classList.add('show'), 100);
+
+            // Animar barra de progresso (dura 4 segundos)
+            const progress = toast.querySelector('.toast-progress');
+            progress.style.transition = 'transform 4s linear';
+            setTimeout(() => progress.style.transform = 'scaleX(0)', 150);
+
+            // Animar saída e remover do DOM
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 600); // Espera a transição de saída terminar
+            }, 4000);
+        }
+
+        // Loop infinito aleatório
+        function startToastLoop() {
+            setTimeout(() => {
+                createToast();
+                // Chama a próxima notificação entre 7 e 15 segundos
+                const nextTime = randomInt(7000, 15000);
+                setInterval(createToast, nextTime);
+            }, 3000); // Primeira notificação aparece 3s após abrir o site
+        }
+
+        window.onload = startToastLoop;
+    </script>
+</body>
+</html>
